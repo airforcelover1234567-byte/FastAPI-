@@ -14,3 +14,7 @@ teas: List[Tea] = []
 @app.get("/")
 def read_root():
     return "Welcome to Tea House"
+
+@app.get("/teas")
+def get_teas():
+    return teas
