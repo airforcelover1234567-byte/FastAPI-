@@ -8,4 +8,9 @@ class Tea(BaseModel):
     id: int
     name: str
     origin: str
-    
+
+teas: List[Tea] = []
+
+@app.get("/")
+def read_root():
+    return "Welcome to Tea House"
