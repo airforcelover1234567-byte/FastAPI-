@@ -20,5 +20,14 @@ def get_teas():
     return teas
 
 @app.post("/teas")
-def add_tea(tea):
+def add_tea(tea: Tea):
     teas.append(tea)
+    return tea
+
+@app.put("/teas/{tea_id}")
+def update_tea(tea_id: int, updated_tea: Tea):
+    for index, tea in enumerate(teas):
+        if tea.id==tea_id:
+            teas[index]=updated_tea
+            return updated_tea
+    return {"error: Tea not found"}
