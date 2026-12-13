@@ -18,3 +18,7 @@ def read_root():
 @app.get("/teas")
 def get_teas():
     return teas
+
+@app.post("/teas")
+def add_tea(tea):
+    teas.append(tea)
